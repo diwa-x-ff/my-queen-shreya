@@ -15,7 +15,7 @@
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-  /* ===== STEP 3: reasons (numbers are counted automatically, 1…) ===== */
+  /* ===== STEP 3: reasons (numbers are counted automatically, 1â€¦) ===== */
   var n = 0, box = $('#reasons');
   (window.CATS || []).forEach(function (c) {
     var sec = document.createElement('section'), h = document.createElement('h3'), ol = document.createElement('ol');
@@ -85,7 +85,7 @@
   show();
 
   /* ===== music player (one audio object for the whole site) ===== */
-  var a = new Audio(), t = 0, want = false, fails = 0;
+  var a = new Audio(), t = 0, want = true, fails = 0, userPaused = false, armed = false;
   var pl = $('.player'), title = $('#songTitle'), seek = $('#seek'), tc = $('#cur'), td = $('#dur');
   a.preload = 'metadata'; a.volume = 0.7;
   var fmt = function (x) { if (!isFinite(x)) return '0:00'; var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + (s < 10 ? '0' : '') + s; };
@@ -94,7 +94,10 @@
     seek.value = 0; tc.textContent = td.textContent = '0:00';
     if (play) a.play().catch(function () {});
   }
-  $('#play').onclick = function () { if (a.paused) { want = true; a.play().catch(function () {}); } else { want = false; a.pause(); } };
+  $('#play').onclick = function () {
+    if (a.paused) { want = true; userPaused = false; a.play().catch(function () {}); }
+    else { want = false; userPaused = true; disarm(); a.pause(); }
+  };
   $('#next').onclick = function () { load(t + 1, want || !a.paused); };
   $('#prev').onclick = function () { if (a.currentTime > 3) a.currentTime = 0; else load(t - 1, want || !a.paused); };
   seek.oninput = function () { if (a.duration) a.currentTime = seek.value / 1000 * a.duration; };
@@ -110,4 +113,20 @@
     if (want && ++fails < SONGS.length) setTimeout(function () { load(t + 1, true); }, 600);
   };
   load(0, false);
+
+  /* ===== autoplay attempt ===== */
+  // Browsers (esp. Android Chrome) often block sound until the visitor touches the page.
+  // If blocked, we retry on the first tap / key press outside the player controls.
+  var EVS = ['touchend', 'click', 'keydown', 'pointerup'];
+  function onFirstTouch(e) {
+    if (e.target && e.target.closest && e.target.closest('.player')) return;  // let the player buttons work normally
+    if (userPaused || !a.paused) return;
+    a.play().then(disarm).catch(function () {});  // stays armed if the browser still refuses
+  }
+  function arm() { if (armed) return; armed = true; EVS.forEach(function (ev) { document.addEventListener(ev, onFirstTouch, true); }); }
+  function disarm() { armed = false; EVS.forEach(function (ev) { document.removeEventListener(ev, onFirstTouch, true); }); }
+  a.addEventListener('playing', disarm);
+
+  var first = a.play();
+  if (first && first.catch) first.catch(function (err) { if (err && err.name === 'NotAllowedError') arm(); });
 })();
