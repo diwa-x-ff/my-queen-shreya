@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shreya ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-step="1">
+<div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div><div class="bg b4"></div>
+<div id="petals" aria-hidden="true"></div>
+<header class="top"><button class="back" aria-label="Previous step">←</button><nav class="dots" aria-label="Steps"></nav></header>
+
+<main>
+<!-- STEP 1 — Welcome Letter -->
+<section class="step" id="step-1">
+<article class="card letter">
+<p class="hi">প্রিয় শ্রেয়া… 🌸</p>
+<p>তোমার জন্য ছোট্ট একটা সুন্দর আয়োজন করেছি।</p>
+<p>এখানে আছে কিছু ছবি, কিছু স্মৃতি, কিছু না বলা কথা আর মনের গভীরে জমে থাকা কিছু অনুভূতি।</p>
+<p>প্রতিটি পৃষ্ঠা সাজানোর সময় চেষ্টা করেছি, যেন এর প্রতিটি অংশে একটু হলেও যত্ন আর আন্তরিকতা খুঁজে পাও।</p>
+<p>জানি না, তোমার কেমন লাগবে। তবে আশা করি, এই ছোট্ট আয়োজনের প্রতিটি ধাপ তোমার মুখে একটু হাসি ফুটিয়ে তুলবে।</p>
+<p>তাই সময় নিয়ে ধীরে ধীরে দেখো। কোনো তাড়াহুড়ো নেই, কোনো প্রত্যাশাও নেই।</p>
+<p>এটা শুধু তোমার জন্য সাজানো আমার ছোট্ট একটি ডায়েরি। 💗</p>
+<p class="tag">Some feelings are better expressed through little things…</p>
+<button class="btn" data-go="2">Open My Diary ♡</button>
+</article>
+</section>
+
+<!-- STEP 2 — Photo Gallery (27 slots built by js/script.js) -->
+<section class="step" id="step-2">
+<div id="gallery"></div>
+<button class="btn" data-go="3">Continue to 190 Reasons ♡</button>
+</section>
+
+<!-- STEP 3 — 190 Reasons (data in js/reasons.js) -->
+<section class="step" id="step-3">
+<h2 class="card head">190 Reasons Why You Are Special</h2>
+<div id="reasons"></div>
+<div class="card end"><div class="orn">❀ ♡ ❀</div><button class="btn" data-go="4">Read My Last Letter ♡</button></div>
+</section>
+
+<!-- STEP 4 — Final Letter -->
+<section class="step" id="step-4">
+<article class="card letter">
+<p class="hi">প্রিয় শ্রেয়া… ❤️</p>
+<p>১৯০টি কারণ লিখলাম, অথচ সত্যি বলতে তোমাকে ভালোবাসার কারণ কখনো গুনে শেষ করা সম্ভব নয়।</p>
+<p>তোমার হাসি, তোমার অভিমান, তোমার ছোট ছোট পাগলামি, তোমার কথা বলার ধরন, আমাদের একসঙ্গে কাটানো মুহূর্তগুলো সবকিছুই আমার কাছে ভীষণ মূল্যবান।</p>
+<p>আমি জানি, সব সময় সবকিছু সুন্দর হয় না। আমাদেরও ভুল হয়েছে, অভিমান হয়েছে, মন খারাপ হয়েছে। কিছু মুহূর্ত হয়তো সুন্দর ছিল, আবার কিছু মুহূর্ত থেকে অনেক কিছু শেখারও ছিল।</p>
+<p>তবুও তোমার প্রতি আমার মায়া, সম্মান আর ভালোবাসাটা সত্যি।</p>
+<p>আমি চাই না এই লেখাগুলো তোমার কাছে কোনো প্রত্যাশা বা চাপ হয়ে উঠুক। শুধু চেয়েছি, আমার মনের কিছু অনুভূতি তোমার সঙ্গে ভাগ করে নিতে।</p>
+<p>কখনো যদি আমাদের সুন্দর মুহূর্তগুলোর কথা মনে পড়ে, আশা করি তোমার মুখেও একটু হাসি ফুটে উঠবে।</p>
+<p>তোমাকে ভালোবাসার কারণ ১৯০টি লিখলাম, কিন্তু তোমার প্রতি আমার মায়ার কোনো সংখ্যা নেই।</p>
+<p>ভালো থেকো, শ্রেয়া। নিজের মতো করে সুন্দর থেকো। 💗</p>
+<div class="sign"><p>With love, always…</p><p>Someone who has many beautiful memories with you. 🌸</p></div>
+</article>
+</section>
+</main>
+
+<div id="lb" hidden><button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous photo">‹</button><img alt=""><button class="lb-n" aria-label="Next photo">›</button></div>
+
+<!-- Shared music player (never reloads between steps) -->
+<aside class="player" aria-label="Music player">
+<div class="ctrl">
+<button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button>
+<button id="play" class="main" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button>
+</div>
+<div class="title" id="songTitle">♪</div>
+<div class="row2"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progress"><span id="dur">0:00</span><span class="vi">♪</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume"></div>
+</aside>
+
+<script src="js/reasons.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
